@@ -22,7 +22,7 @@ router.get(
     console.log("Endpoint /recursos alcanzado");
     next();
   },
-  getProductos
+  getRecursos
 );
 
 router.get(
@@ -31,7 +31,7 @@ router.get(
     console.log("Endpoint /recursos/:id alcanzado");
     next();
   },
-  getProductosId
+  getRecursosId
 );
 
 // Rutas de CRUD para usuarios
