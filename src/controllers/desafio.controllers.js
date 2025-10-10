@@ -5,7 +5,7 @@ export const getUsuarios = async (req, res) => {
     const [result] = await pool.query("SELECT * FROM usuarios");
     res.json(result);
   } catch (error) {
-    return res.status(500).json({ message: "Algo salio mal" });
+    return res.status(500).json({ message: "Algo salio mallll" });
   }
 };
 
