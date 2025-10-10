@@ -38,6 +38,8 @@ export const postUsuarios = async (req, res) => {
       "SELECT MAX(id) AS last_id FROM usuarios"
     );
 
+    console.log(req.body);
+
     // 2. Obtenemos el último ID y lo incrementamos
     const lastId = result[0].last_id || 0; // Si no hay productos, el último ID será 0
     const newId = lastId + 1; // Calculamos el nuevo ID
