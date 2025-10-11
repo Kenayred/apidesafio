@@ -237,7 +237,7 @@ export const loginUsuario = async (req, res) => {
 
     console.log(rows);
 
-    if (rows.affectedRows > 0) {
+    if (rows.length > 0) {
       const usuario = rows[0];
       res.json({
         message: "Encontrado",
