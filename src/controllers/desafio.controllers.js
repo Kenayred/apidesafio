@@ -228,6 +228,7 @@ export const loginUsuario = async (req, res) => {
   const { username, password } = req.body;
 
   try {
+    console.log(req.body);
     const [rows] = await pool.query(
       "SELECT id, nombre, correo, rol FROM usuarios WHERE nombre = ? AND password = ?",
       [username, password]
