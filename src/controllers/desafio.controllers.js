@@ -222,3 +222,28 @@ export const deleteRecursos = async (req, res) => {
     return res.status(500).json({ message: "Algo salió mal" });
   }
 };
+
+// Controlador de usuarios (Node + Express)
+export const loginUsuario = async (req, res) => {
+  const { username, password } = req.body;
+
+  try {
+    const [rows] = await db.query(
+      "SELECT id, nombre, correo, rol FROM usuarios WHERE nombre = ? AND password = ?",
+      [username, password]
+    );
+
+    if (rows.length > 0) {
+      const usuario = rows[0];
+      res.json({
+        message: "Encontrado",
+        usuario: usuario,
+      });
+    } else {
+      res.json({ message: "No encontrado" });
+    }
+  } catch (error) {
+    console.error("Error en login:", error);
+    res.status(500).json({ message: "Error del servidor" });
+  }
+};

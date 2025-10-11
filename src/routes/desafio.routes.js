@@ -11,6 +11,7 @@ import {
   putRecursos,
   deleteRecursos,
   getRecursosId,
+  loginUsuario,
 } from "../controllers/desafio.controllers.js";
 
 const router = Router();
@@ -36,7 +37,8 @@ router.get(
 
 // Rutas de CRUD para usuarios
 router.get("/usuarios", getUsuarios);
-router.post("/usuarios/login", getUsuario);
+// router.post("/usuarios/login", getUsuario);
+router.post("/usuarios/login", loginUsuario);
 router.post("/newusuarios", postUsuarios);
 router.put("/usuarios/:id", putUsuarios);
 router.delete("/usuarios/:id", deleteUsuarios);
