@@ -234,11 +234,7 @@ export const loginUsuario = async (req, res) => {
 
 export const getUsuario = async (req, res) => {
   try {
-    const { id } = req.body;
-
-    if (!id) {
-      return res.status(400).json({ message: "Falta el parámetro 'id'" });
-    }
+    const { id } = req.params; // ✅ ahora viene desde la URL
 
     console.log("🔎 Buscando usuario con id:", id);
 
@@ -251,8 +247,6 @@ export const getUsuario = async (req, res) => {
     }
 
     const usuario = rows[0];
-    console.log("✅ Usuario encontrado:", usuario);
-
     res.status(200).json({
       message: "Encontrado",
       usuario,
