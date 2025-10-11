@@ -149,6 +149,8 @@ export const postRecursos = async (req, res) => {
   try {
     const { titulo, descripcion, categoria, enlace, imagen, autor } = req.body;
 
+    console.log(req.body);
+
     if (!titulo || !descripcion || !categoria || !enlace || !autor) {
       return res.status(400).json({ message: "Faltan campos obligatorios" });
     }
