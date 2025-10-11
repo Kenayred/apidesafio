@@ -228,12 +228,12 @@ export const loginUsuario = async (req, res) => {
   const { username, password } = req.body;
 
   try {
-    const [rows] = await db.query(
+    const [rows] = await pool.query(
       "SELECT id, nombre, correo, rol FROM usuarios WHERE nombre = ? AND password = ?",
       [username, password]
     );
 
-    if (rows.length > 0) {
+    if (rows.affectedRows > 0) {
       const usuario = rows[0];
       res.json({
         message: "Encontrado",
