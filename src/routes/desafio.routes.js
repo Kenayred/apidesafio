@@ -41,6 +41,7 @@ router.post("/usuarios/login", loginUsuario);
 router.post("/newusuarios", postUsuarios);
 router.put("/usuarios/:id", putUsuarios);
 router.delete("/usuarios/:id", deleteUsuarios);
+router.get("/usuarios/:id", getUsuario);
 
 // Rutas de CRUD para productos
 router.post("/recursos", postRecursos);

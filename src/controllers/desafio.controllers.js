@@ -9,26 +9,6 @@ export const getUsuarios = async (req, res) => {
   }
 };
 
-export const getUsuario = async (req, res) => {
-  try {
-    const { username, password } = req.body;
-    console.log("Body recibido:", req.body);
-    console.log("Headers:", req.headers);
-    console.log("Método:", req.method);
-    console.log("Datosss recibidos:", req.body);
-    const [rows] = await pool.query(
-      "SELECT * FROM usuarios WHERE nombre = ? AND clave = ?",
-      [username, password]
-    );
-    if (rows.length <= 0) {
-      return res.status(404).json({ message: "Datos no encontrados" });
-    }
-    res.json({ message: "Encontrado" });
-  } catch (error) {
-    return res.status(500).json({ message: "Algo salio mal" });
-  }
-};
-
 export const postUsuarios = async (req, res) => {
   try {
     const { nombre, correo, clave, rol } = req.body;
@@ -248,6 +228,37 @@ export const loginUsuario = async (req, res) => {
     }
   } catch (error) {
     console.error("Error en login:", error);
+    res.status(500).json({ message: "Error del servidor" });
+  }
+};
+
+export const getUsuario = async (req, res) => {
+  try {
+    const { id } = req.body;
+
+    if (!id) {
+      return res.status(400).json({ message: "Falta el parámetro 'id'" });
+    }
+
+    console.log("🔎 Buscando usuario con id:", id);
+
+    const [rows] = await pool.query("SELECT * FROM usuarios WHERE id = ?", [
+      id,
+    ]);
+
+    if (rows.length === 0) {
+      return res.status(404).json({ message: "Usuario no encontrado" });
+    }
+
+    const usuario = rows[0];
+    console.log("✅ Usuario encontrado:", usuario);
+
+    res.status(200).json({
+      message: "Encontrado",
+      usuario,
+    });
+  } catch (error) {
+    console.error("❌ Error en getUsuario:", error);
     res.status(500).json({ message: "Error del servidor" });
   }
 };
