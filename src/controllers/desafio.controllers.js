@@ -231,11 +231,11 @@ export const loginUsuario = async (req, res) => {
     console.log(req.body);
     console.log("NUEVO LOGIN");
     const [rows] = await pool.query(
-      "SELECT id, nombre, correo, rol FROM usuarios WHERE nombre = ? AND clave = ?",
+      "SELECT * FROM usuarios WHERE nombre = ? AND clave = ?",
       [username, password]
     );
 
-    console.log(rows.affectedRows);
+    console.log(rows);
 
     if (rows.affectedRows > 0) {
       const usuario = rows[0];
