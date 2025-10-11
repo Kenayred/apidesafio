@@ -235,6 +235,8 @@ export const loginUsuario = async (req, res) => {
       [username, password]
     );
 
+    console.log(rows.affectedRows);
+
     if (rows.affectedRows > 0) {
       const usuario = rows[0];
       res.json({
