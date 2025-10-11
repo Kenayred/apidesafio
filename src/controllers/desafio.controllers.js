@@ -147,35 +147,36 @@ export const postProductos_version_001 = async (req, res) => {
 
 export const postRecursos = async (req, res) => {
   try {
-    const { name, description, price_cost, price_sale, quantity, image } =
-      req.body;
+    const { titulo, descripcion, categoria, enlace, imagen, autor } = req.body;
 
-    // 1. Consultamos el último ID en la base de datos
+    if (!titulo || !descripcion || !categoria || !enlace || !autor) {
+      return res.status(400).json({ message: "Faltan campos obligatorios" });
+    }
+
     const [result] = await pool.query(
       "SELECT MAX(id) AS last_id FROM recursos"
     );
-
-    // 2. Obtenemos el último ID y lo incrementamos
-    const lastId = result[0].last_id || 0; // Si no hay recursos, el último ID será 0
-    const newId = lastId + 1; // Calculamos el nuevo ID
+    const lastId = result[0].last_id || 0;
+    const newId = lastId + 1;
 
     const fecha = new Date().toISOString().split("T")[0];
 
-    // 3. Insertamos el nuevo recurso con el ID incrementado
     const [insertResult] = await pool.query(
       "INSERT INTO recursos (id, titulo, descripcion, categoria, enlace, imagen, autor, fecha) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
       [newId, titulo, descripcion, categoria, enlace, imagen, autor, fecha]
     );
 
-    // 4. Verificamos si la inserción fue exitosa
     if (insertResult.affectedRows > 0) {
-      res.json({ message: "Recurso Agregado", id: newId });
+      res.json({ message: "Recurso agregado exitosamente", id: newId });
     } else {
-      res.status(404).json({ message: "No se ingresó el recurso" });
+      res.status(500).json({ message: "No se pudo agregar el recurso" });
     }
   } catch (error) {
-    console.error(error);
-    return res.status(500).json({ message: "Algo salió mal" });
+    console.error("Error en postRecursos:", error);
+    return res.status(500).json({
+      message: "Error interno del servidor",
+      error: error.message,
+    });
   }
 };
 
